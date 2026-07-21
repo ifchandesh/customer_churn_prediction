@@ -27,7 +27,8 @@ def load_data():
 def perform_eda(df):
     print("\n--- Exploratory Data Analysis (EDA) ---")
     
-    # Basic info
+    os.makedirs('images', exist_ok=True)
+    
     print("\nMissing values in the dataset:")
     # Note: TotalCharges might have empty spaces
     df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')
@@ -38,16 +39,76 @@ def perform_eda(df):
     sns.countplot(x='Churn', data=df)
     plt.title("Distribution of Customer Churn")
     plt.tight_layout()
-    plt.savefig('churn_distribution.png')
-    print("Saved 'churn_distribution.png'.")
+    plt.savefig('images/churn_distribution.png')
+    plt.close()
     
     # Save a plot: Churn by Contract Type
     plt.figure(figsize=(8,5))
     sns.countplot(x='Contract', hue='Churn', data=df)
     plt.title("Churn Rate by Contract Type")
     plt.tight_layout()
-    plt.savefig('churn_by_contract.png')
-    print("Saved 'churn_by_contract.png'.")
+    plt.savefig('images/churn_by_contract.png')
+    plt.close()
+
+    # 1. Demographic Analysis
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    sns.countplot(x='SeniorCitizen', hue='Churn', data=df, ax=axes[0])
+    axes[0].set_title('Churn by Senior Citizen')
+    sns.countplot(x='Partner', hue='Churn', data=df, ax=axes[1])
+    axes[1].set_title('Churn by Partner')
+    sns.countplot(x='Dependents', hue='Churn', data=df, ax=axes[2])
+    axes[2].set_title('Churn by Dependents')
+    plt.tight_layout()
+    plt.savefig('images/demographic_analysis.png')
+    plt.close()
+
+    # 2. Service & Product Usage Analysis
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+    sns.countplot(x='InternetService', hue='Churn', data=df, ax=axes[0])
+    axes[0].set_title('Churn by Internet Service')
+    sns.countplot(x='TechSupport', hue='Churn', data=df, ax=axes[1])
+    axes[1].set_title('Churn by Tech Support')
+    plt.tight_layout()
+    plt.savefig('images/service_analysis.png')
+    plt.close()
+
+    # 3. Financial & Payment Behavior
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+    sns.countplot(x='PaymentMethod', hue='Churn', data=df, ax=axes[0])
+    axes[0].set_title('Churn by Payment Method')
+    axes[0].tick_params(axis='x', rotation=45)
+    sns.boxplot(x='Churn', y='MonthlyCharges', data=df, ax=axes[1])
+    axes[1].set_title('Monthly Charges vs Churn')
+    plt.tight_layout()
+    plt.savefig('images/financial_analysis.png')
+    plt.close()
+
+    # 4. Tenure Analysis
+    if 'tenure' in df.columns:
+        plt.figure(figsize=(10,5))
+        sns.histplot(data=df, x='tenure', hue='Churn', multiple="stack", bins=36)
+        plt.title("Churn Stacked Histogram by Tenure")
+        plt.tight_layout()
+        plt.savefig('images/tenure_analysis.png')
+        plt.close()
+    
+    # 5. Correlation Heatmap
+    plt.figure(figsize=(10, 8))
+    df_numeric = df.copy()
+    if df_numeric['Churn'].dtype == 'O':
+        df_numeric['Churn'] = df_numeric['Churn'].map({'Yes': 1, 'No': 0})
+    for col in ['Partner', 'Dependents', 'PhoneService', 'PaperlessBilling']:
+        if col in df_numeric.columns and df_numeric[col].dtype == 'O':
+            df_numeric[col] = df_numeric[col].map({'Yes': 1, 'No': 0})
+    numeric_cols = df_numeric.select_dtypes(include=[np.number]).columns
+    corr = df_numeric[numeric_cols].corr()
+    sns.heatmap(corr, annot=True, cmap='coolwarm', fmt=".2f")
+    plt.title("Correlation Heatmap")
+    plt.tight_layout()
+    plt.savefig('images/correlation_heatmap.png')
+    plt.close()
+    
+    print("Saved all EDA visualizations to the './images' directory.")
 
 def preprocess_data(df):
     print("\n--- Data Preprocessing ---")

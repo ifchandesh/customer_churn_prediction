@@ -3,13 +3,10 @@
 This project predicts customer churn using the IBM Telco Customer Churn dataset. It demonstrates how to perform Exploratory Data Analysis (EDA) and apply multiple classification models to identify customers likely to leave.
 
 ## Features
-- **Exploratory Data Analysis (EDA)**: Analyzes the dataset for missing values and generates visualizations (`churn_distribution.png`, `churn_by_contract.png`) to uncover patterns.
-- **Data Preprocessing**: Handles missing data, applies One-Hot Encoding for categorical variables, and scales numerical features using `StandardScaler`.
-- **Classification Models**: Compares three models:
-  - Logistic Regression
-  - Random Forest
-  - XGBoost
-- **Evaluation Metrics**: Evaluates model performance using Accuracy, Recall, and ROC-AUC scores, presenting a summary comparison.
+- **Exploratory Data Analysis (EDA)**: Cleans the data and generates comprehensive visualizations into the `images/` directory. For full findings, refer to [RESULT.md](RESULT.md).
+- **Data Preprocessing**: Handles missing values, applies One-Hot Encoding to categorical variables, and scales numerical features using `StandardScaler`.
+- **Classification Models**: Trains and compares three models: Logistic Regression, Random Forest, and XGBoost.
+- **Evaluation & Insights**: Evaluates model performance, extracts feature importance, generates business-actionable insights, and saves predictions to `test_predictions.csv`.
 
 ## Setup Instructions
 
@@ -40,7 +37,7 @@ This project predicts customer churn using the IBM Telco Customer Churn dataset.
    python churn_model.py
    ```
 
-## Why Recall and ROC-AUC?
-While accuracy is useful, customer churn datasets are often imbalanced (more people stay than leave). 
-- **Recall** measures the percentage of actual churners the model successfully identified. High recall is critical to ensure you don't miss at-risk customers.
-- **ROC-AUC** measures the model's ability to distinguish between customers who churn and those who stay, across all probability thresholds.
+## Evaluation Metrics Explained
+- **Accuracy**: The overall percentage of customers the model correctly classified as either staying or leaving. While useful, it can be misleading in imbalanced datasets.
+- **Recall**: The percentage of *actual* churners that the model successfully found. High recall is critical in churn prediction so you don't miss at-risk customers.
+- **ROC-AUC**: Measures the model's overall ability to distinguish between customers who churn and those who stay, across all possible probability thresholds.
