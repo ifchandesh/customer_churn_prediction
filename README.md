@@ -1,13 +1,11 @@
-# 📊 Telecom Customer Churn Prediction
+# Telecom Customer Churn Prediction
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ifchandesh/customer_churn_prediction/blob/main/customer_churn.ipynb)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/ifchandesh/customer_churn_prediction)
 
 An end-to-end Machine Learning and Business Intelligence solution for predicting customer churn on the **IBM Telco Customer Churn dataset**, designed to run interactively in **Google Colab** without any local environment setup.
 
----
-
-## 🚀 Quickstart: Run in Google Colab
+## Quickstart: Run in Google Colab
 
 Click the badge below to open the complete interactive notebook in Google Colab:
 
@@ -15,9 +13,7 @@ Click the badge below to open the complete interactive notebook in Google Colab:
 
 > **In Colab:** Go to `Runtime` ➔ `Run all` (or press `Ctrl + F9`). The notebook automatically installs all dependencies, fetches the dataset, performs EDA, trains the 3 classification models, plots performance graphs, and outputs actionable retention insights.
 
----
-
-## 🌟 Key Features
+## Key Features
 
 1. **Zero-Setup Google Colab Execution**:
    - Runs directly in Google Colab with 1-click cloud execution.
@@ -34,9 +30,7 @@ Click the badge below to open the complete interactive notebook in Google Colab:
 7. **Model Persistence & Export**:
    - Serializes the best trained model and scaler to `.joblib` artifacts with an integrated Colab download helper for instant production deployment.
 
----
-
-## 📁 Repository Structure
+##  Repository Structure
 
 ```text
 customer_churn_prediction/
@@ -46,9 +40,7 @@ customer_churn_prediction/
 └── README.md
 ```
 
----
-
-## 📊 Core Business Findings
+##  Core Business Findings
 
 | Observation | Business Impact | Recommended Strategy |
 | :--- | :--- | :--- |
@@ -58,7 +50,5 @@ customer_churn_prediction/
 | **Electronic Check Payment** | ~45% churn rate | Provide recurring billing discounts to switch to Auto-Pay. |
 | **Tech Support Impact** | Lack of Tech Support strongly increases churn | Bundle Tech Support into premium broadband tiers. |
 
----
-
-## 📄 License
+## License
 This project is open source and available under the [MIT License](LICENSE).

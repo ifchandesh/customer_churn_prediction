@@ -13,9 +13,6 @@ env.bak/
 venv.bak/
 
 # Downloaded Datasets & Outputs (Auto-generated)
-telco_churn.csv
-Telco-Customer-Churn.csv
-test_predictions.csv
 *.joblib
 
 # Jupyter Checkpoints
