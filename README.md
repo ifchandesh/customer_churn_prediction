@@ -1,6 +1,6 @@
 # Telecom Customer Churn Prediction
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ifchandesh/customer_churn_prediction/blob/main/customer_churn.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ifchandesh/customer_churn_prediction/blob/main/customer_churn_prediction.ipynb)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/ifchandesh/customer_churn_prediction)
 
 An end-to-end Machine Learning and Business Intelligence solution for predicting customer churn on the **IBM Telco Customer Churn dataset**, designed to run interactively in **Google Colab** without any local environment setup.
